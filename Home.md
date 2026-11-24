@@ -13,6 +13,8 @@ Claude 웹에서 확인한 개인 **Free** 요금제를 프로필에 기록하�
 
 **지원 모델**을 펼치면 요금제별 모델과 추가 과금 조건을 볼 수 있습니다. 현재 계정에서 선택할 수 있는 모델은 공급자 앱에서 확인하세요.
 
+요금제 옆의 가격 칩은 미국 웹 월 정가(팀은 1석 기준)를 표시합니다. $200이 막대 한 칸이고 $500은 2.5칸입니다. Codex Business나 Claude Team만 확인된 경우 **$20–125**는 두 좌석 유형을 포함한 범위입니다. Standard 좌석의 월 환산 정가는 **$20–25**, Premium은 **$100–125**이며 결제 주기에 따라 달라집니다. 줄무늬는 이 가격 범위를 나타냅니다. 5H·7D 막대에서는 사용률을 확인할 수 있습니다.
+
 ## Reading account usage
 
 Under each provider, workspaces are grouped by email, with Personal before Team. Each row shows that workspace’s usage and any reported reset times. Select the provider heading for connection details, including credential expiry when available. Select ⟳ to refresh usage.
@@ -20,6 +22,8 @@ Under each provider, workspaces are grouped by email, with Personal before Team.
 If a personal profile records a **Free** plan confirmed on Claude web, its row shows **Usage unavailable**. Check the Team row for the same email’s team usage. If the provider returns usage for the personal workspace, the Personal row shows those figures.
 
 Open **Supported models** for dated plan guidance and credit conditions. Use the provider’s model selector to check the models enabled for that account.
+
+The chip beside a plan shows its US web list price per month, per seat for teams. One full bar represents $200, so $500 spans 2.5 units. When only Codex Business or Claude Team is known, **$20–125** covers both seat types. Standard costs **$20–25** per seat per month and Premium **$100–125**, depending on annual or monthly billing. Hatching marks the price range. The 5H and 7D bars show usage.
 
 ## 查看账户用量
 
@@ -29,4 +33,6 @@ Open **Supported models** for dated plan guidance and credit conditions. Use the
 
 展开“支持模型”可查看有核查日期的套餐说明与额外计费条件，账户当前可选的模型以服务商应用为准。
 
-[v0.8.1 릴리스 · v0.8.1 release · v0.8.1 发布说明](https://github.com/chquandogong/qhud/releases/tag/v0.8.1) · [최신 버전 다운로드 · Download latest release · 下载最新版](https://github.com/chquandogong/qhud/releases/latest)
+套餐旁的价格条显示美国网页版月度定价，团队按每个席位计算。$200 为一个单位，$500 为 2.5 个单位。只确认 Codex Business 或 Claude Team 时，**$20–125** 涵盖两类席位。Standard 每席位每月 **$20–25**，Premium 为 **$100–125**，具体取决于按年或按月付费。条纹表示价格范围。5H 和 7D 进度条显示用量。
+
+[v0.8.2 릴리스 노트 · v0.8.2 release notes · v0.8.2 发布说明](https://github.com/chquandogong/qhud/blob/main/docs/05-ops/releases/v0.8.2.md) · [최신 버전 다운로드 · Download latest release · 下载最新版](https://github.com/chquandogong/qhud/releases/latest)

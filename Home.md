@@ -13,6 +13,16 @@ Claude 웹에서 확인한 개인 **Free** 요금제를 프로필에 기록하�
 
 **지원 모델**을 펼치면 요금제별 모델과 추가 과금 조건을 볼 수 있습니다. 현재 계정에서 선택할 수 있는 모델은 공급자 앱에서 확인하세요.
 
+### Windows에서 해당 계정으로 다시 로그인하기 (v0.8.4)
+
+인증이 만료된 개인·팀 행에서 **다시 로그인**을 누르세요. 별도 프로필에 다른 이메일이나 조직이 연결돼 있으면 **이 계정으로 로그인**을 누르세요. Claude는 해당 이메일을 미리 입력하고 확인된 조직이 있으면 그 조직을 미리 선택합니다. Codex는 저장된 세션으로 먼저 갱신을 시도하며, 새 로그인이 필요하고 작업공간 ID를 알면 해당 작업공간으로 제한합니다.
+
+브라우저에 다른 계정이 표시되면 행의 이메일로 전환한 뒤 승인하세요. qhud는 새 로그인을 별도 프로필에서 확인합니다. 이메일이나 작업공간이 다르면 기존 연결을 유지합니다. 일치하면 사용량을 다시 조회하고 해당 행의 갱신 결과를 표시합니다.
+
+### Claude 제한 초기화권 확인 (v0.8.4)
+
+사용량 응답에 초기화권 개수가 있으면 그 값을 우선하며 0개도 표시합니다. 개수가 없으면 해당 구성원과 조직의 Claude **설정 → 사용량 → 제한 초기화**에서 확인해 `accounts.json`의 `claude_reset_observations`에 기록한 최신 값을 사용할 수 있습니다. **확인값**을 펼치면 종류별 수량과 만료 시각, 마지막 확인 시각이 표시됩니다. 만료된 항목은 합계에서 제외됩니다. Claude에서 초기화권을 사용하면 기록도 갱신하세요.
+
 ### 가격 칩 읽기
 
 파란 칩에는 월 기준 정가 하나가 표시됩니다. **m**은 월 결제, **y**는 연 결제 시 월 환산액입니다. 월 결제 전용 요금제에도 **m**이 붙습니다. 결제 주기를 모르면 월 결제 정가만 표시합니다. 저장된 결제 주기는 공급자·이메일·워크스페이스·요금제가 모두 일치할 때 적용하며, 행을 펼치면 가격의 근거를 볼 수 있습니다.
@@ -29,6 +39,16 @@ If a personal profile records a **Free** plan confirmed on Claude web, its row s
 
 Open **Supported models** for dated plan guidance and credit conditions. Use the provider’s model selector to check the models enabled for that account.
 
+### Reconnect a Windows account (v0.8.4)
+
+Select **Sign in again** on the personal or team row with an expired credential. If an isolated profile already has the wrong email or organization, select **Sign in to this account**. Claude pre-fills the email and preselects a verified organization when available. Codex tries its saved session first. If a new login is needed and the workspace ID is known, Codex restricts sign-in to that workspace.
+
+If the browser shows another account, switch to the row’s email before approving. qhud verifies the new login in a separate profile. If the email or workspace differs, the existing connection stays in place. Once they match, qhud requests usage and shows whether it received a fresh reading for that row.
+
+### Check Claude limit resets (v0.8.4)
+
+A count returned by the usage feed takes priority, including zero. When the feed omits the count, qhud can use the latest observation for the same member and organization. Record the offers shown in Claude **Settings → Usage → Limit resets** under `claude_reset_observations` in `accounts.json`. Expand **last observed** to see the quantity and expiry of each type and when it was checked. Offers drop out of the total at expiry. Update the observation after using a reset in Claude.
+
 ### Reading a price chip
 
 Each blue chip shows one monthly list price. **m** means monthly billing. **y** shows the monthly equivalent of annual billing. Monthly-only plans also carry **m**. If the billing cycle is unknown, the chip shows the monthly list price without a suffix. A saved billing cycle applies only when the provider, email, workspace and plan all match. Expand the row for pricing details.
@@ -44,6 +64,16 @@ In the Korean interface, Google AI Pro shows **₩29,000 m** or **₩24,167 y** 
 如果个人档案记录了在 Claude 网页端确认的 **Free** 套餐，个人行会显示**不提供用量**。同一邮箱的团队用量可在团队行查看。如果服务商返回个人工作区的用量，个人行会显示实际数值。
 
 展开“支持模型”可查看有核查日期的套餐说明与额外计费条件，账户当前可选的模型以服务商应用为准。
+
+### 在 Windows 上重新连接指定账户（v0.8.4）
+
+在凭据已过期的个人或团队行点击**重新登录**。如果独立配置中已连接其他邮箱或组织，请点击**登录此账户**。Claude 会预填该行的邮箱，并在有已核实的组织时预选该组织。Codex 会先尝试使用已保存的会话。如果需要重新登录且工作区 ID 已知，Codex 会将登录限制在该工作区。
+
+如果浏览器显示其他账户，请先切换到该行的邮箱再授权。qhud 会在单独的配置目录中验证新的登录信息。如果邮箱或工作区不符，原有连接会保留。匹配后，qhud 会查询用量，并显示该行是否已取得最新数据。
+
+### 查看 Claude 限额重置券（v0.8.4）
+
+用量接口返回的重置券数量优先，零张也会显示。如果接口未提供数量，qhud 可以使用同一成员和组织的最新核对记录。在 Claude 的**设置 → 用量 → 限额重置**中核对后，将重置券记录到 `accounts.json` 的 `claude_reset_observations`。展开**上次确认**可查看各类型的数量、到期时间和最后核对时间。到期的重置券会从总数中移除。在 Claude 中使用重置券后，请更新记录。
 
 ### 查看价格标签
 

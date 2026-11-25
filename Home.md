@@ -83,4 +83,4 @@ Codex Business 和 Claude Team 按席位计价。Standard 月付显示 **$25 m**
 
 在韩语界面中，Google AI Pro 月付显示 **₩29,000 m**，年付显示 **₩24,167 y**（每年 ₩290,000）。蓝色填充每格代表 $200，$500 填充 2.5 格，$0 留空。韩元标签按同一付款周期的美国月均标价确定填充长度。5H 和 7D 进度条显示用量。
 
-v0.8.3 · [릴리스 노트](https://github.com/chquandogong/qhud/blob/main/docs/i18n/ko/docs/05-ops/releases/v0.8.3.md) · [Release notes](https://github.com/chquandogong/qhud/blob/main/docs/05-ops/releases/v0.8.3.md) · [发布说明](https://github.com/chquandogong/qhud/blob/main/docs/i18n/zh-CN/docs/05-ops/releases/v0.8.3.md) · [최신 버전 다운로드 · Download latest release · 下载最新版](https://github.com/chquandogong/qhud/releases/latest)
+v0.8.4 · [릴리스 노트](https://github.com/chquandogong/qhud/blob/main/docs/i18n/ko/docs/05-ops/releases/v0.8.4.md) · [Release notes](https://github.com/chquandogong/qhud/blob/main/docs/05-ops/releases/v0.8.4.md) · [发布说明](https://github.com/chquandogong/qhud/blob/main/docs/i18n/zh-CN/docs/05-ops/releases/v0.8.4.md) · [최신 버전 다운로드 · Download latest release · 下载最新版](https://github.com/chquandogong/qhud/releases/latest)

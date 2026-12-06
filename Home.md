@@ -13,6 +13,18 @@ Claude 웹에서 확인한 개인 **Free** 요금제를 프로필에 기록하�
 
 **지원 모델**을 펼치면 요금제별 모델과 추가 과금 조건을 볼 수 있습니다. 현재 계정에서 선택할 수 있는 모델은 공급자 앱에서 확인하세요.
 
+### 5분 자동 갱신과 인증 (v0.8.5)
+
+Codex, Claude, Antigravity에서 자동 갱신할 공급자 옆의 **자동 꺼짐**을 눌러 **자동 5분**으로 바꾸세요. 처음에는 꺼져 있고, 선택은 이 기기에 저장됩니다. qhud를 켜 두면 공급자별로 약 5분마다 조회합니다. **확인**은 해당 계정과 워크스페이스의 마지막 성공 시각입니다. 일부 계정만 응답하면 그 행만 갱신됩니다. 실패한 행에는 이전 수치와 시각이 남고, 반복 오류나 요청 제한이 발생하면 재시도 간격이 길어집니다. ⟳로도 즉시 조회할 수 있습니다.
+
+| 공급자 | 인증과 사용량 조회 |
+| --- | --- |
+| Codex | 설치된 Codex CLI가 저장된 로그인을 갱신할 수 있습니다. qhud는 이메일과 워크스페이스를 확인해 개인·팀 사용량을 구분합니다. |
+| Claude | 설치된 Claude Code에 계정·조직별 사용량을 요청합니다. 모델에 메시지를 보내지 않습니다. 기존 세션을 갱신할 수 있으면 Claude Code가 처리합니다. |
+| Antigravity | 실행 중인 Antigravity 앱이나 CLI의 로컬 서비스가 보고하는 Google 계정을 확인합니다. 서비스가 종료되면 마지막 확인값을 표시하고, 다시 사용할 수 있을 때 조회를 재개합니다. |
+
+인증 만료 시각은 공급자가 정합니다. 자동 조회가 로그인 창을 열지는 않습니다. Codex나 Claude가 다시 승인을 요구하면 아래의 **다시 로그인**을 사용하세요. Antigravity는 해당 앱에서 Google 계정에 로그인하세요.
+
 ### Windows에서 해당 계정으로 다시 로그인하기 (v0.8.4)
 
 인증이 만료된 개인·팀 행에서 **다시 로그인**을 누르세요. 별도 프로필에 다른 이메일이나 조직이 연결돼 있으면 **이 계정으로 로그인**을 누르세요. Claude는 해당 이메일을 미리 입력하고 확인된 조직이 있으면 그 조직을 미리 선택합니다. Codex는 저장된 세션으로 먼저 갱신을 시도하며, 새 로그인이 필요하고 작업공간 ID를 알면 해당 작업공간으로 제한합니다.
@@ -39,6 +51,18 @@ If a personal profile records a **Free** plan confirmed on Claude web, its row s
 
 Open **Supported models** for dated plan guidance and credit conditions. Use the provider’s model selector to check the models enabled for that account.
 
+### Five-minute automatic refresh and sign-in (v0.8.5)
+
+Select **Auto off** beside Codex, Claude or Antigravity to turn on **Auto 5m** for that provider. Each switch starts off and its setting is saved on this device. While qhud runs, it checks each enabled provider about every five minutes. **Checked** shows the last successful reading for that account and workspace. If only some accounts respond, only their rows advance. Other rows retain their previous figures and times. Repeated failures or rate limits delay the next attempt. Select ⟳ for an immediate check.
+
+| Provider | How qhud uses the sign-in |
+| --- | --- |
+| Codex | The installed Codex CLI can renew its saved login. qhud verifies each member and workspace before displaying personal or team usage. |
+| Claude | qhud asks the installed Claude Code CLI for usage in each account and organization without sending a model prompt. Claude Code renews the session when the provider allows it. |
+| Antigravity | qhud checks the Google account reported by the running app or CLI’s local service. It keeps the last reading while the service is closed and resumes checks when it returns. |
+
+The provider controls credential expiry. Automatic refresh never opens a sign-in window. If Codex or Claude asks for approval, use the account row’s sign-in action below. For Antigravity, sign in to Google in the provider app.
+
 ### Reconnect a Windows account (v0.8.4)
 
 Select **Sign in again** on the personal or team row with an expired credential. If an isolated profile already has the wrong email or organization, select **Sign in to this account**. Claude pre-fills the email and preselects a verified organization when available. Codex tries its saved session first. If a new login is needed and the workspace ID is known, Codex restricts sign-in to that workspace.
@@ -64,6 +88,18 @@ In the Korean interface, Google AI Pro shows **₩29,000 m** or **₩24,167 y** 
 如果个人档案记录了在 Claude 网页端确认的 **Free** 套餐，个人行会显示**不提供用量**。同一邮箱的团队用量可在团队行查看。如果服务商返回个人工作区的用量，个人行会显示实际数值。
 
 展开“支持模型”可查看有核查日期的套餐说明与额外计费条件，账户当前可选的模型以服务商应用为准。
+
+### 每五分钟自动刷新与登录（v0.8.5）
+
+点击 Codex、Claude 或 Antigravity 旁的**自动已关**，即可为该服务开启**自动 5 分钟**。每个开关默认关闭，设置保存在本机。qhud 运行期间，各服务约每五分钟独立查询一次。**已查**显示该账户和工作区上次成功取得用量的时间。只有部分账户返回用量时，只更新对应行，其他行保留上次结果和时间。连续失败或受到限流时，重试间隔会延长。也可点击 ⟳ 立即查询。
+
+| 服务 | 登录与用量查询 |
+| --- | --- |
+| Codex | 已安装的 Codex CLI 可续期已保存的登录。qhud 核对成员和工作区，再分别显示个人与团队用量。 |
+| Claude | qhud 通过本机 Claude Code CLI 查询各账户和组织的用量，查询过程不会向模型发送消息。服务允许续期时，由 Claude Code 自动处理。 |
+| Antigravity | qhud 核对运行中的应用或 CLI 本地服务返回的 Google 账户。服务关闭时保留上次读数，服务恢复后继续查询。 |
+
+凭据有效期由服务商决定。自动刷新不会打开登录窗口。如果 Codex 或 Claude 要求重新授权，请使用下文所述的账户行登录按钮。Antigravity 用户请在其应用中登录 Google。
 
 ### 在 Windows 上重新连接指定账户（v0.8.4）
 

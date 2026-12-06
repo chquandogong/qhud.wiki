@@ -13,7 +13,13 @@ Claude 웹에서 확인한 개인 **Free** 요금제를 프로필에 기록하�
 
 **지원 모델**을 펼치면 요금제별 모델과 추가 과금 조건을 볼 수 있습니다. 현재 계정에서 선택할 수 있는 모델은 공급자 앱에서 확인하세요.
 
-### 5분 자동 갱신과 인증 (v0.8.5)
+### Antigravity 앱을 닫은 상태에서 수동 조회하기 (v0.8.6)
+
+Windows에서 **자동 5분**을 켠 채 Antigravity 데스크톱 앱을 닫으면 **자동 대기**가 표시됩니다. Antigravity 옆의 **⟳**를 누르면 qhud가 공식 독립형 CLI(`agy` 1.5.22 이상)의 기존 Google 로그인으로 구독 한도를 조회합니다. 터미널에서는 `qhud --agy-usage`로 같은 조회를 실행할 수 있습니다. 앱을 다시 열면 켜 두었던 5분 자동 갱신이 재개됩니다.
+
+**수동 조회 · 이메일 미확인**은 Antigravity에서 가장 최근에 받은 CLI 조회 결과입니다. CLI는 한도 응답에 이메일을 포함하지 않으므로 qhud는 공급자 아래에 사용량 막대 한 세트와 조회 성공 시각을 표시하며, CLI가 요금제를 확인하면 그 이름도 함께 표시합니다. **이전 계정 확인 기록**을 펼치면 이메일을 확인했던 각 계정의 사용량과 당시 확인 시각을 볼 수 있습니다. 특정 계정에 저장한 결제 주기는 해당 이메일의 기록에만 적용됩니다. 데스크톱 앱에서 이메일과 최신 한도가 다시 확인되면 그 계정의 현재 사용량이 표시됩니다.
+
+### 5분 자동 갱신과 인증
 
 Codex, Claude, Antigravity에서 자동 갱신할 공급자 옆의 **자동 꺼짐**을 눌러 **자동 5분**으로 바꾸세요. 처음에는 꺼져 있고, 선택은 이 기기에 저장됩니다. qhud를 켜 두면 공급자별로 약 5분마다 조회합니다. **확인**은 해당 계정과 워크스페이스의 마지막 성공 시각입니다. 일부 계정만 응답하면 그 행만 갱신됩니다. 실패한 행에는 이전 수치와 시각이 남고, 반복 오류나 요청 제한이 발생하면 재시도 간격이 길어집니다. ⟳로도 즉시 조회할 수 있습니다.
 
@@ -21,7 +27,7 @@ Codex, Claude, Antigravity에서 자동 갱신할 공급자 옆의 **자동 꺼�
 | --- | --- |
 | Codex | 설치된 Codex CLI가 저장된 로그인을 갱신할 수 있습니다. qhud는 이메일과 워크스페이스를 확인해 개인·팀 사용량을 구분합니다. |
 | Claude | 설치된 Claude Code에 계정·조직별 사용량을 요청합니다. 모델에 메시지를 보내지 않습니다. 기존 세션을 갱신할 수 있으면 Claude Code가 처리합니다. |
-| Antigravity | 실행 중인 Antigravity 앱이나 CLI의 로컬 서비스가 보고하는 Google 계정을 확인합니다. 서비스가 종료되면 마지막 확인값을 표시하고, 다시 사용할 수 있을 때 조회를 재개합니다. |
+| Antigravity | 데스크톱 서비스가 보고하는 Google 이메일을 확인해 사용량을 연결합니다. Windows에서 앱을 닫으면 자동 갱신이 멈추며, ⟳로 공식 CLI의 사용량을 확인할 수 있습니다. |
 
 인증 만료 시각은 공급자가 정합니다. 자동 조회가 로그인 창을 열지는 않습니다. Codex나 Claude가 다시 승인을 요구하면 아래의 **다시 로그인**을 사용하세요. Antigravity는 해당 앱에서 Google 계정에 로그인하세요.
 
@@ -51,7 +57,13 @@ If a personal profile records a **Free** plan confirmed on Claude web, its row s
 
 Open **Supported models** for dated plan guidance and credit conditions. Use the provider’s model selector to check the models enabled for that account.
 
-### Five-minute automatic refresh and sign-in (v0.8.5)
+### Check Antigravity usage with the desktop app closed (v0.8.6)
+
+On Windows, **Auto 5m** changes to **Auto paused** when you close the Antigravity desktop app. Select **⟳** beside Antigravity to read the subscription limits with the Google sign-in saved by the official standalone CLI (`agy` 1.5.22 or later). The terminal command `qhud --agy-usage` performs the same check. Reopening the desktop app resumes five-minute checks if they were enabled.
+
+**Manual check · email unverified** shows the latest CLI reading for Antigravity. The CLI omits the email from its quota response, so qhud displays one set of usage bars, the time of the successful check and any plan the CLI confirms under the provider. Expand **Previous verified accounts** to see each previously confirmed email, its recorded usage and its original check time. A saved billing cycle applies only to the matching email’s record. A newer desktop reading with a confirmed email restores that account’s current usage view.
+
+### Five-minute automatic refresh and sign-in
 
 Select **Auto off** beside Codex, Claude or Antigravity to turn on **Auto 5m** for that provider. Each switch starts off and its setting is saved on this device. While qhud runs, it checks each enabled provider about every five minutes. **Checked** shows the last successful reading for that account and workspace. If only some accounts respond, only their rows advance. Other rows retain their previous figures and times. Repeated failures or rate limits delay the next attempt. Select ⟳ for an immediate check.
 
@@ -59,7 +71,7 @@ Select **Auto off** beside Codex, Claude or Antigravity to turn on **Auto 5m** f
 | --- | --- |
 | Codex | The installed Codex CLI can renew its saved login. qhud verifies each member and workspace before displaying personal or team usage. |
 | Claude | qhud asks the installed Claude Code CLI for usage in each account and organization without sending a model prompt. Claude Code renews the session when the provider allows it. |
-| Antigravity | qhud checks the Google account reported by the running app or CLI’s local service. It keeps the last reading while the service is closed and resumes checks when it returns. |
+| Antigravity | qhud uses the Google email reported by the desktop service to identify its quota. On Windows, automatic checks pause when the app closes. Select ⟳ to check the official CLI’s usage. |
 
 The provider controls credential expiry. Automatic refresh never opens a sign-in window. If Codex or Claude asks for approval, use the account row’s sign-in action below. For Antigravity, sign in to Google in the provider app.
 
@@ -89,7 +101,13 @@ In the Korean interface, Google AI Pro shows **₩29,000 m** or **₩24,167 y** 
 
 展开“支持模型”可查看有核查日期的套餐说明与额外计费条件，账户当前可选的模型以服务商应用为准。
 
-### 每五分钟自动刷新与登录（v0.8.5）
+### 关闭 Antigravity 桌面应用后手动查询（v0.8.6）
+
+在 Windows 上，开启**自动 5 分钟**后关闭 Antigravity 桌面应用，状态会变为**自动已暂停**。点击 Antigravity 旁的 **⟳**，即可通过官方独立 CLI（`agy` 1.5.22 及以上版本）保存的 Google 登录查询订阅额度。在终端执行 `qhud --agy-usage` 也可进行相同的查询。重新打开桌面应用后，已开启的五分钟自动刷新会恢复。
+
+**手动查询 · 邮箱未确认**显示 Antigravity 最近一次 CLI 查询的结果。CLI 返回的配额数据不含邮箱，因此 qhud 在服务商下显示一组用量进度条和本次查询成功的时间。CLI 确认套餐时也会显示套餐名称。展开**之前确认的账号记录**，可查看每个已确认的邮箱、当时的用量和查询时间。已保存的结算周期只用于相应邮箱的记录。桌面应用返回带有已确认邮箱的新额度后，会恢复该账号的当前用量视图。
+
+### 每五分钟自动刷新与登录
 
 点击 Codex、Claude 或 Antigravity 旁的**自动已关**，即可为该服务开启**自动 5 分钟**。每个开关默认关闭，设置保存在本机。qhud 运行期间，各服务约每五分钟独立查询一次。**已查**显示该账户和工作区上次成功取得用量的时间。只有部分账户返回用量时，只更新对应行，其他行保留上次结果和时间。连续失败或受到限流时，重试间隔会延长。也可点击 ⟳ 立即查询。
 
@@ -97,7 +115,7 @@ In the Korean interface, Google AI Pro shows **₩29,000 m** or **₩24,167 y** 
 | --- | --- |
 | Codex | 已安装的 Codex CLI 可续期已保存的登录。qhud 核对成员和工作区，再分别显示个人与团队用量。 |
 | Claude | qhud 通过本机 Claude Code CLI 查询各账户和组织的用量，查询过程不会向模型发送消息。服务允许续期时，由 Claude Code 自动处理。 |
-| Antigravity | qhud 核对运行中的应用或 CLI 本地服务返回的 Google 账户。服务关闭时保留上次读数，服务恢复后继续查询。 |
+| Antigravity | qhud 通过桌面服务返回的 Google 邮箱确定额度所属账号。在 Windows 上关闭应用后会暂停自动刷新。点击 ⟳ 可通过官方 CLI 查询用量。 |
 
 凭据有效期由服务商决定。自动刷新不会打开登录窗口。如果 Codex 或 Claude 要求重新授权，请使用下文所述的账户行登录按钮。Antigravity 用户请在其应用中登录 Google。
 
@@ -119,4 +137,4 @@ Codex Business 和 Claude Team 按席位计价。Standard 月付显示 **$25 m**
 
 在韩语界面中，Google AI Pro 月付显示 **₩29,000 m**，年付显示 **₩24,167 y**（每年 ₩290,000）。蓝色填充每格代表 $200，$500 填充 2.5 格，$0 留空。韩元标签按同一付款周期的美国月均标价确定填充长度。5H 和 7D 进度条显示用量。
 
-v0.8.5 · [릴리스 노트](https://github.com/chquandogong/qhud/blob/main/docs/i18n/ko/docs/05-ops/releases/v0.8.5.md) · [Release notes](https://github.com/chquandogong/qhud/blob/main/docs/05-ops/releases/v0.8.5.md) · [发布说明](https://github.com/chquandogong/qhud/blob/main/docs/i18n/zh-CN/docs/05-ops/releases/v0.8.5.md) · [최신 버전 다운로드 · Download latest release · 下载最新版](https://github.com/chquandogong/qhud/releases/latest)
+v0.8.6 · [릴리스 노트](https://github.com/chquandogong/qhud/blob/main/docs/i18n/ko/docs/05-ops/releases/v0.8.6.md) · [Release notes](https://github.com/chquandogong/qhud/blob/main/docs/05-ops/releases/v0.8.6.md) · [发布说明](https://github.com/chquandogong/qhud/blob/main/docs/i18n/zh-CN/docs/05-ops/releases/v0.8.6.md) · [최신 버전 다운로드 · Download latest release · 下载最新版](https://github.com/chquandogong/qhud/releases/latest)
